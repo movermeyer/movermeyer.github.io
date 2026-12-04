@@ -12,7 +12,7 @@ After the success of [this project](https://movermeyer.com/2026-11-02-garage-doo
 
 The previous owner had put the deck lights on a remote. They look lovely, but I never use them because of the hassle of finding the remote.
 
-![Unmarked remote that turned out to be a GE SunSmart Wireless Timer System, Jasco #15435 remote]({{ "/assets/img/deck_lights_remote.jpg" }}){: width="50%"}
+<p><img src="{{ "/assets/img/deck_lights_remote.jpg" }}" alt="Unmarked remote that turned out to be a GE SunSmart Wireless Timer System, Jasco #15435 remote" width="50%"></p>
 
 The remote has no markings except the FCC registration ID. Claude was able to find [the registration](https://fccid.io/QOB-GE5399) and extract the relevant details.
 

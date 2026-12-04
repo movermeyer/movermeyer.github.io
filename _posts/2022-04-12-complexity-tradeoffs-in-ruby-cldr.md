@@ -107,7 +107,7 @@ This might work for a small number of locales and a small number of keys, but th
 
 CLDR v41 has 414 locales and over 100000000000000 (TODO) strings. It's 100 MiB (TODO) on disk without duplication. Flattening all of the keys into each locale makes this size balloon to 100000000000000 MiB (TODO)! 📈💥
 
-Thankfully, `ruby-i18n/i18n`'s [`I18n::Backend::Fallbacks`](https://github.com/ruby-i18n/i18n/blob/master/lib/i18n/backend/fallbacks.rb) understands how to fallback through the locales (defined in `I18n.fallbacks`), so no flattening is needed and the memory overhead of the duplicated strings is avoided.
+Thankfully, `ruby-i18n/i18n`’s [`I18n::Backend::Fallbacks`](https://github.com/ruby-i18n/i18n/blob/master/lib/i18n/backend/fallbacks.rb) understands how to fallback through the locales (defined in `I18n.fallbacks`), so no flattening is needed and the memory overhead of the duplicated strings is avoided.
 
 ## Lateral Inheritance
 
@@ -125,11 +125,11 @@ So a lookup of `mass-kilogram.one` in `en-CA` should first fallback to `mass-kil
 5. `root.mass-kilogram.one`
 6. `root.mass-kilogram.other`
 
-`ruby-i18n/i18n`'s [`I18n::Backend::Pluralization`](https://github.com/ruby-i18n/i18n/blob/master/lib/i18n/backend/pluralization.rb) unfortunately doesn't understand Lateral Inheritance, so flattening of pluralization value is necessary to make pluralization work when inheriting from parent locales. This involves flattening the `other` key, then duplicating it fill in any missing pluralization keys needed for the locale.
+`ruby-i18n/i18n`’s [`I18n::Backend::Pluralization`](https://github.com/ruby-i18n/i18n/blob/master/lib/i18n/backend/pluralization.rb) unfortunately doesn't understand Lateral Inheritance, so flattening of pluralization value is necessary to make pluralization work when inheriting from parent locales. This involves flattening the `other` key, then duplicating it fill in any missing pluralization keys needed for the locale.
 
 `en-CA.yml`:
 
-```
+```plaintext
 mass-kilogram:
   other: "%{count} kg" # Copied from `root.yml`'s `mass-kilogram.other`
   one: "%{count} kg" # Copied from `mass-kilogram.other` (which in turn was copied from `root.yml`'s `mass-kilogram.other`)

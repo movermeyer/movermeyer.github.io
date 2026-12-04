@@ -33,7 +33,7 @@ Thankfully, [shields.io](https://shields.io/) is still operational and has a ver
 
 The code to do this is pretty straight forward. After doing a preliminary scan of the README's I had already downloaded (as part of another project), I would look for URLs that had that the pypip.in domain. Then I used Python's regular expression [`subn`](https://docs.python.org/3.6/library/re.html#re.subn) function to replace it with a shields.io URL.
 
-```
+```plaintext
 PYPIP_REGEX = re.compile(r"http[s]?://pypip.in/([\w.,@?^=%&:/~+#-]*[\w@?^=%&/~+#-])?", flags=re.IGNORECASE)  # Based on https://stackoverflow.com/a/6041965
 new_readme, n = PYPIP_REGEX.subn(generate_shields_io_url_from_pypip_url), exisitng_readme)
 ```

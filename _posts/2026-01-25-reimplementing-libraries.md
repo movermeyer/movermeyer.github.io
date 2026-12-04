@@ -55,7 +55,7 @@ However, at this point the runtime was dominated by the creation of the Python `
 
 Claude's assessment:
 
-```
+```plaintext
 Total: 34-35ns
   ├─ PyDateTime creation: 15-17ns (48%) ← CANNOT OPTIMIZE
   ├─ Zig parser:          5ns     (14%) ← Already optimal

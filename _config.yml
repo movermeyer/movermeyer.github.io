@@ -267,13 +267,15 @@ date_format: "%B %-d, %Y"
 
 # Output options (more information on Jekyll's site)
 timezone: "America/Toronto"
-markdown: kramdown
+markdown: CommonMarkGhPages
 highlighter: rouge
 permalink: /:year-:month-:day-:title/
 paginate: 5
 
-kramdown:
-  input: GFM
+# Matches what GitHub Pages uses for `markdown: GFM`, plus SMART for curly quotes and dashes
+commonmark:
+  extensions: ["table", "strikethrough", "autolink", "tagfilter"]
+  options: ["unsafe", "footnotes", "smart"]
 
 # Default YAML values (more information on Jekyll's site)
 defaults:
@@ -303,6 +305,7 @@ exclude:
   - docs/
 
 plugins:
+  - jekyll-commonmark-ghpages
   - jekyll-paginate
   - jekyll-sitemap
 

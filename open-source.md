@@ -54,7 +54,7 @@ Since then, I've continued to improve its performance. With the 2.3.0 release, i
 
 It is now the fastest way to parse ISO 8601 in Python, by far!
 
-### backports.datetime_fromisoformat
+<h3 id="backportsdatetime_fromisoformat">backports.datetime_fromisoformat</h3>
 
 [backports.datetime_fromisoformat](https://pypi.org/project/backports-datetime-fromisoformat/) is a simple backport of Python 3.11's `datetime.fromisoformat` methods to earlier versions of Python 3.
 

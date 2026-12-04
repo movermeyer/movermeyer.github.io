@@ -7,7 +7,7 @@ tags: genmitsu sainsmart 3018 prover cnc debugging
 
 I recently purchased a [Genmitsu Sainsmart 3018 PROver CNC machine](https://www.sainsmart.com/products/sainsmart-genmitsu-cnc-router-3018-prover-kit), with a GRBL v1.1 control board. I've spent more time then I'd care to admit on simple, silly things. So I'll be documenting them here for my posterity. Hopefully this can help you on your CNC journey.
 
-## Table of Contents <!-- omit in toc -->
+<h2 id="table-of-contents-">Table of Contents <!-- omit in toc --></h2>
 
 - [I can connect to the controller via USB, but cannot jog the spindle](#i-can-connect-to-the-controller-via-usb-but-cannot-jog-the-spindle)
 - [I can connect to the controller via USB, but only when the 24V switch is off](#i-can-connect-to-the-controller-via-usb-but-only-when-the-24v-switch-is-off)

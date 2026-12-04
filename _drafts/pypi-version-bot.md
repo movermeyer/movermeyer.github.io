@@ -33,7 +33,7 @@ Anyone with a Google Account and a credit card can spend a few cents and query t
 
 I had never used GCP before. Luckily, Google offers 12-month free trial, with $300 USD of free credit to start you off. Getting set up was trivial, and I quickly run a query that would get me the total # of downloads for every PyPI package in the past 6 months (arbitrary length of time):
 
-```
+```plaintext
 SELECT
   file.project,
   COUNT(*) as total_downloads,
@@ -143,14 +143,14 @@ http://ryan-roemer.github.io/sphinx-bootstrap-theme/README.html
 https://github.com/maxeventbrite/zendesk/tree/master"
 http://numba.github.com"
 https://www.github.io/xiyouMc/"
-```
+```plaintext
 
 It turns out that there are a lot of ways to reference a GitHub repo. I would like to normalize the representation. I created a trivial no-op sanitization function:
 
 ```
 def sanitization(url, package):
     return url
-```
+```plaintext
 
 I would then try fetching the URLs after running them through the sanitization function, look at the list of failures and tweak the sanitization function to correct them.
 
@@ -163,7 +163,7 @@ ryan-roemer/sphinx-bootstrap-theme
 eventbrite/zendesk # (hand-entered correction)
 numba/numba
 xiyouMc/vivaredis # (in cases like this, append the package name)
-```
+```plaintext
 
 Now that I had a function that sanitizes and normalizes the URLs, it was a simple matter to create a loop that filled in a `project` column in the same SQLite database.
 
@@ -198,7 +198,7 @@ We had the project URLs. At first I tried just appending "README.md" to each pro
 GITHUB_PATH = "https://raw.githubusercontent.com/{project}/master/README.md"
 for project in projects:
     response = requests.get(GITHUB_PATH.format(project=project))
-```
+```plaintext
 
 But of course, not all projects host their READMEs at `README.md`. For starters, many use other extensions (`.markdown`, `.rst`, `.mkd`, `.txt`). Further, not every project has a `master` branch (ex. [python-phonenumbers](https://github.com/daviddrysdale/python-phonenumbers) uses `dev`). Instead of continuing down this path of trying all known combinations of README locations, I had to change tactics.
 
@@ -271,7 +271,7 @@ At first, I wrote some heuristics based on syntax changes that I knew. But that 
 
 ```
 TODO: Code
-```
+```plaintext
 
 The only snag here was that `ast` is tied to the version of the interpreter you are using, and cannot parse source code with previous versions of the syntax. So my Python 3.6 `ast` module could not parse the source file with the Python 2.7 syntax.
 
@@ -279,7 +279,7 @@ I made a quick hack to get around this problem: I installed every version of the
 
 ```
 TODO: Code
-```
+```plaintext
 
 This worked fairly well. TODO: Write more about results.
 
@@ -292,7 +292,7 @@ try:
     parser_driver.parse_string(source + '\n', debug=False)
 except parse.ParseError as exc:
     print("This code doesn't support Python 2")
-```
+```plaintext
 
 With this quick check I could often eliminate checking the interpreters that belonged to either Python 2 or Python 3.
 
