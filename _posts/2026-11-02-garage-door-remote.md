@@ -8,6 +8,7 @@ tags: ai claude home-assistant esphome iot cc1101
 After the success of [this project](https://movermeyer.com/2026-10-27-home-assistant-blinds/)...
 
 **Q:** What else in my house is radio controlled?
+
 **A:** My garage door opener.
 
 When I asked Claude, it seemed insistent that I buy a device like the [ratgdo](https://ratcloud.llc/), and physically wire it to the opener, bypassing the existing button or remotes. But I didn't want to change the physical wiring of the house, if possible. If I end up moving, I don't want there to be anything I need to teach the next owners about IoT devices. And besides, I had only thought of this project because it was remote-controlled.

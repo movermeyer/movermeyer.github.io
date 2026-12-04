@@ -8,6 +8,7 @@ tags: ai claude home-assistant esphome iot cc1101
 After the success of [this project](https://movermeyer.com/2026-11-02-garage-door-remote/)...
 
 **Q:** What else in my house is radio controlled?
+
 **A:** My deck lights.
 
 The previous owner had put the deck lights on a remote. They look lovely, but I never use them because of the hassle of finding the remote.
